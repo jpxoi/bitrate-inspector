@@ -1,0 +1,10 @@
+[project]
+name = "audio-analyzer"
+version = "0.1.0"
+description = "Detect fake 320 kbps MP3 files using spectral analysis"
+requires-python = ">=3.14"
+dependencies = [
+    "mutagen>=1.47.0",
+    "numpy>=2.4.2",
+    "rich>=14.3.2",
+]
