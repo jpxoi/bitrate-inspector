@@ -64,26 +64,26 @@ Scan a directory recursively for audio files and detect fakes:
 uv run analyzer.py <directory> [options]
 ```
 
-| Option | Description |
-|---|---|
-| `--csv <path>` | Export results to a CSV file |
-| `--only-fakes` | Only display FAKE and SUSPECT files |
-| `--workers <n>` | Number of parallel workers (default: CPU cores) |
+| Option          | Description                   |
+|-----------------|-------------------------------|
+| `--csv <path>`  | Export results to a CSV file  |
+| `--only-fakes`  | Only display FAKE and SUSPECT |
+| `--workers <n>` | Number of parallel workers    |
 
 **Output example:**
 
-```
+```bash
 🔍 Scanning ~/Music for audio files...
 
   Found 42 audio file(s). Analyzing...
 
                         🎵 Audio Quality Analysis
-┌─────────────────┬────────┬───────────┬──────────┬─────────┬────────┬─────────┬──────────┐
-│ File            │ Artist │ Title     │ Duration │ Claimed │ Cutoff │ Estimated│ Status  │
-├─────────────────┼────────┼───────────┼──────────┼─────────┼────────┼─────────┼──────────┤
-│ song.mp3        │ Artist │ Song      │ 3:45     │ 320 kbps│ 16.0 kHz│ 192 kbps│ 🔴 FAKE │
-│ track.mp3       │ Band   │ Track     │ 4:12     │ 320 kbps│ 20.0 kHz│ 320 kbps│ 🟢 OK   │
-└─────────────────┴────────┴───────────┴──────────┴─────────┴────────┴─────────┴──────────┘
+┌─────────────────┬────────┬───────────┬──────────┬─────────┬───────────┬───────────┬──────────┐
+│ File            │ Artist │ Title     │ Duration │ Claimed │ Cutoff    │ Estimated │ Status   │
+├─────────────────┼────────┼───────────┼──────────┼─────────┼───────────┼───────────┼──────────┤
+│ song.mp3        │ Artist │ Song      │ 3:45     │ 320 kbps│ 16.0 kHz  │ 192 kbps  │ 🔴 FAKE  │
+│ track.mp3       │ Band   │ Track     │ 4:12     │ 320 kbps│ 20.0 kHz  │ 320 kbps  │ 🟢 OK    │
+└─────────────────┴────────┴───────────┴──────────┴─────────┴───────────┴───────────┴──────────┘
 ```
 
 ### Spectrogram Generator
@@ -102,7 +102,7 @@ uv run spectrogram.py batch results.csv -o ./my_spectrograms -w 8
 
 ## Project Structure
 
-```
+```txt
 ├── analyzer.py       # Main analysis engine and CLI
 ├── spectrogram.py    # Spectrogram generator (single + batch)
 ├── pyproject.toml    # Project metadata and dependencies
@@ -114,14 +114,14 @@ uv run spectrogram.py batch results.csv -o ./my_spectrograms -w 8
 These are the expected spectral cutoffs for standard LAME-encoded MP3s:
 
 | Bitrate | Expected Cutoff |
-|---------|----------------|
-| 320 kbps | ~19.5 kHz |
-| 256 kbps | ~18.0 kHz |
-| 192 kbps | ~16.0 kHz |
-| 160 kbps | ~15.5 kHz |
-| 128 kbps | ~15.0 kHz |
-| 96 kbps | ~13.0 kHz |
-| 64 kbps | ~11.0 kHz |
+|---------|-----------------|
+| 320 kbps| ~19.5 kHz       |
+| 256 kbps| ~18.0 kHz       |
+| 192 kbps| ~16.0 kHz       |
+| 160 kbps| ~15.5 kHz       |
+| 128 kbps| ~15.0 kHz       |
+| 96 kbps | ~13.0 kHz       |
+| 64 kbps | ~11.0 kHz       |
 
 ## License
 
