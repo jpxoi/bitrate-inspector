@@ -1,5 +1,5 @@
 [project]
-name = "audio-analyzer"
+name = "bitrate-inspector"
 version = "0.1.0"
 description = "Detect fake 320 kbps MP3 files using spectral analysis"
 requires-python = ">=3.14"
